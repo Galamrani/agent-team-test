@@ -23,10 +23,10 @@ ALLOW_TEAM_EDITS=0      # 1 = developers may commit changes under .team/ (only f
 # KIND is any agent herdr supports: claude, codex, pi, gemini, opencode, cursor, ...
 # ARGS are passed to that agent's CLI unchanged (no quoted spaces).
 # A reviewer/QA from a different vendor than the dev catches more.
-PLANNER_KIND="claude";  PLANNER_ARGS="--permission-mode acceptEdits"
-DEV_KIND="claude";      DEV_ARGS="--permission-mode acceptEdits"
-QA_KIND="claude";       QA_ARGS="--permission-mode acceptEdits"
-REVIEWER_KIND="claude"; REVIEWER_ARGS="--permission-mode acceptEdits"
+PLANNER_KIND="codex";   PLANNER_ARGS="--model gpt-6-luna --reasoning-effort low"
+DEV_KIND="codex";       DEV_ARGS="--model gpt-6-luna --reasoning-effort low"
+QA_KIND="codex";        QA_ARGS="--model gpt-6-luna --reasoning-effort low"
+REVIEWER_KIND="codex";  REVIEWER_ARGS="--model gpt-6-luna --reasoning-effort low"
 
 # --- Limits --------------------------------------------------------------------
 MAX_SUBTASKS=5          # planner may not split a task into more than this
