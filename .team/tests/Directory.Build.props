@@ -1,0 +1,14 @@
+<Project>
+  <!-- The tests build with the SDK that runs them (as the tool does: SPEC.md §16). -->
+  <PropertyGroup>
+    <TeamDotnetMajor Condition="'$(TeamDotnetMajor)' == ''">$(NETCoreSdkVersion.Substring(0, $(NETCoreSdkVersion.IndexOf('.'))))</TeamDotnetMajor>
+    <TeamDotnetMajor Condition="'$(TeamDotnetMajor)' == ''">8</TeamDotnetMajor>
+    <TargetFramework>net$(TeamDotnetMajor).0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <IsPackable>false</IsPackable>
+  </PropertyGroup>
+</Project>

@@ -1,0 +1,13 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- One folder per port and technology. References the core only; adapters never use each other. -->
+  <PropertyGroup>
+    <RootNamespace>AgentTeam.Adapters</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../AgentTeam.Core/AgentTeam.Core.csproj" />
+    <InternalsVisibleTo Include="AgentTeam.Tests" />
+  </ItemGroup>
+
+</Project>

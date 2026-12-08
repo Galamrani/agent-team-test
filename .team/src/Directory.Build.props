@@ -1,0 +1,21 @@
+<Project>
+  <!-- Shared strict build settings for every project of the tool (SPEC.md §16). -->
+  <PropertyGroup>
+    <!-- bin/team passes the installed SDK's major version. Anything else (an IDE, dotnet test) uses the major
+         version of the SDK that builds it, so no other runtime is needed; 8 is the last resort. -->
+    <TeamDotnetMajor Condition="'$(TeamDotnetMajor)' == ''">$(NETCoreSdkVersion.Split('.')[0])</TeamDotnetMajor>
+    <TeamDotnetMajor Condition="'$(TeamDotnetMajor)' == ''">8</TeamDotnetMajor>
+    <TargetFramework>net$(TeamDotnetMajor).0</TargetFramework>
+    <LangVersion>12</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <InvariantGlobalization>true</InvariantGlobalization>
+
+    <!-- Code quality: every compiler and analyzer warning fails the build. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest</AnalysisLevel>
+    <AnalysisMode>Recommended</AnalysisMode>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+  </PropertyGroup>
+</Project>

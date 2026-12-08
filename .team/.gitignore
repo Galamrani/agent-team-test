@@ -1,0 +1,27 @@
+# This folder ships as .team/ in a user's repository, so every pattern is anchored to it.
+
+# The launcher, even when the repository's own .gitignore ignores bin/
+!/bin/
+
+# Local files the tool writes: the board, its lock and temp files, handoff files, run folders, personal settings.
+# team run and team doctor also add them to .git/info/exclude (SPEC §6.6); listing them here covers a first team add.
+/io/
+/runs/
+/tasks.json
+/tasks.json.lock
+/tasks.json.tmp.*
+/config.local.sh
+
+# Build output from dotnet build, dotnet test and IDEs (bin/team builds in a cache folder outside the repository)
+/src/**/bin/
+/src/**/obj/
+/tests/**/bin/
+/tests/**/obj/
+/tests/**/TestResults/
+
+# Editors and operating systems
+.DS_Store
+.idea/
+.vs/
+.vscode/
+*.user

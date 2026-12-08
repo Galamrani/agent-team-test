@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+# team — starts the Agent Team orchestrator (src/AgentTeam.Cli). `team help` lists the commands.
+#
+# Always runs the copy of the tool in the repository's MAIN checkout, even when started from a worktree:
+# a worktree's copy is older, and would use the wrong board and a second worktrees folder.
+# Builds the program the first time and again whenever a source file changes. The build happens in a
+# cache folder outside the repository, so no bin/ or obj/ folders appear in your project, and every
+# later start is fast because nothing is compiled.
+set -euo pipefail
+
+TEAM_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd -P)"   # -P: the real path, as git prints it
+
+# Started inside a linked worktree? Hand over to the main checkout's copy. Outside a repository: go on.
+if top="$(git -C "$TEAM_DIR" rev-parse --show-toplevel 2>/dev/null)"; then
+  main="$(dirname "$(git -C "$TEAM_DIR" rev-parse --path-format=absolute --git-common-dir)")"
+  if [ "$main" != "$top" ]; then
+    copy="$main${TEAM_DIR#"$top"}/bin/team"
+    [ -x "$copy" ] && exec "$copy" "$@"
+  fi
+fi
+
+SRC="$TEAM_DIR/src"
+command -v dotnet >/dev/null 2>&1 || { echo "team: the .NET SDK is not installed (https://dot.net)" >&2; exit 1; }
+
+CACHE="${XDG_CACHE_HOME:-$HOME/.cache}/agent-team/$(printf '%s' "$TEAM_DIR" | cksum | cut -d' ' -f1)"
+MAJOR="$(dotnet --version | cut -d. -f1)"
+sources() { cd "$SRC" && find . -type f \( -name '*.cs' -o -name '*.csproj' -o -name '*.props' \) ! -path '*/bin/*' ! -path '*/obj/*' | LC_ALL=C sort; }
+STAMP="$MAJOR $( (sources; sources | while IFS= read -r f; do cat "$SRC/$f"; done) | cksum)"
+
+if [ ! -f "$CACHE/out/team.dll" ] || [ "$(cat "$CACHE/stamp" 2>/dev/null)" != "$STAMP" ]; then
+  echo "team: building the orchestrator (first run, or the code changed)..." >&2
+  rm -rf "$CACHE/src" "$CACHE/out"; mkdir -p "$CACHE/src"
+  sources | while IFS= read -r f; do mkdir -p "$CACHE/src/$(dirname "$f")"; cp "$SRC/$f" "$CACHE/src/$f"; done
+  if ! dotnet build "$CACHE/src/AgentTeam.Cli/AgentTeam.Cli.csproj" -c Release -o "$CACHE/out" \
+       -p:TeamDotnetMajor="$MAJOR" -nologo -v quiet >"$CACHE/build.log" 2>&1; then
+    cat "$CACHE/build.log" >&2; echo "team: build failed" >&2; exit 1
+  fi
+  echo "$STAMP" >"$CACHE/stamp"
+fi
+
+export TEAM_DIR
+exec dotnet "$CACHE/out/team.dll" "$@"

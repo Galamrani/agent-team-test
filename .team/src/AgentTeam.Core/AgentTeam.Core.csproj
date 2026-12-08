@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The core: the team's rules. References nothing (ARCHITECTURE.md §4). -->
+  <PropertyGroup>
+    <RootNamespace>AgentTeam.Core</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="AgentTeam.Tests" />
+  </ItemGroup>
+
+</Project>

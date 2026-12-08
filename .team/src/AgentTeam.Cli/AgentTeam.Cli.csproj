@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- The `team` command. .team/bin/team builds and starts it; you never build it by hand. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <AssemblyName>team</AssemblyName>
+    <RootNamespace>AgentTeam.Cli</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="../AgentTeam.Core/AgentTeam.Core.csproj" />
+    <ProjectReference Include="../AgentTeam.Adapters/AgentTeam.Adapters.csproj" />
+  </ItemGroup>
+
+</Project>
